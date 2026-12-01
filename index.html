@@ -1,201 +1,281 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FLÜM ORDER</title>
+<title>FLÜM | SHISHA CAFE & BAR</title>
 
 <style>
+*{
+  box-sizing:border-box;
+}
 
 body{
-margin:0;
-background:#000;
-font-family:sans-serif;
+  margin:0;
+  background:#e4cbb2;
+  font-family:Georgia,"Hiragino Mincho ProN",serif;
+  color:#60452e;
 }
 
 .wrap{
-width:100%;
-max-width:420px;
-margin:0 auto;
-position:relative;
+  position:relative;
+  width:100%;
+  max-width:480px;
+  margin:0 auto;
 }
 
-.bg{
-width:100%;
-height:100vh;
-object-fit:cover;
-display:block;
+.background{
+  display:block;
+  width:100%;
+  height:auto;
 }
 
-/* UI */
-.ui{
-position:absolute;
-top:0;
-left:0;
-width:100%;
-height:100%;
-padding:28vh 7% 10vh;
-box-sizing:border-box;
-text-align:center;
-overflow-y:auto;
--webkit-overflow-scrolling:touch;
+.hit{
+  position:absolute;
+  display:block;
+  background:transparent;
+  border:0;
+  border-radius:16px;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
 }
 
-.sub{
-font-size:13px;
-color:#444;
-margin-bottom:16px;
-font-weight:500;
+.hit:active{
+  background:rgba(255,255,255,.18);
 }
 
-.order{
-display:block;
-width:100%;
-padding:18px 0;
-border-radius:16px;
-background:#111;
-color:#C8A96A;
-text-decoration:none;
-letter-spacing:3px;
-font-weight:500;
-box-shadow:0 12px 30px rgba(0,0,0,0.3);
-margin-bottom:16px;
+.menu{
+  top:32.1%;
+  left:7.2%;
+  width:86.4%;
+  height:20.6%;
 }
 
-.line{
-display:block;
-width:100%;
-padding:14px 0;
-border-radius:14px;
-background:#00C300;
-color:#fff;
-text-decoration:none;
-font-weight:700;
-margin-bottom:14px;
+.wifi{
+  top:54.5%;
+  left:7.2%;
+  width:42.3%;
+  height:10.5%;
 }
 
-.coupon-text{
-font-size:12px;
-color:#1f1f1f;
-line-height:1.7;
-margin:10px 0 18px;
-text-align:center;
-font-weight:500;
-opacity:0.95;
+.coupon{
+  top:54.5%;
+  left:51.5%;
+  width:42%;
+  height:10.5%;
 }
 
-.bottom{
-display:flex;
-gap:12px;
-margin-bottom:40px;
+.english{
+  top:66.1%;
+  left:7.2%;
+  width:42.3%;
+  height:10.6%;
 }
 
-.btn{
-flex:1;
-padding:14px 0;
-border-radius:12px;
-background:rgba(245,236,220,0.92);
-border:1px solid #C8A96A;
-color:#111;
-text-decoration:none;
-font-size:12px;
-letter-spacing:1px;
-font-weight:500;
+.information{
+  top:66.1%;
+  left:51.5%;
+  width:42%;
+  height:10.6%;
 }
 
-.order:active{transform:scale(0.98);}
-.btn:active{transform:scale(0.97);}
+.table{
+  position:absolute;
+  top:26.9%;
+  left:34%;
+  width:32%;
+  height:2.5%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#e8cbb5;
+  font-size:clamp(11px,3.5vw,17px);
+  letter-spacing:3px;
+  white-space:nowrap;
+}
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:rgba(40,25,15,.55);
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  backdrop-filter:blur(8px);
+}
+
+.modal.active{
+  display:flex;
+}
+
+.panel{
+  width:100%;
+  max-width:380px;
+  padding:30px 22px;
+  border:1px solid #d4b794;
+  border-radius:24px;
+  background:#f7efe5;
+  text-align:center;
+  box-shadow:0 15px 50px #0003;
+}
+
+.panel h2{
+  font-weight:400;
+  letter-spacing:4px;
+}
+
+.panel p{
+  font-size:14px;
+  line-height:1.8;
+}
+
+.panel button{
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  background:#70543c;
+  color:white;
+  border:none;
+  border-radius:12px;
+  font-size:14px;
+}
+
+.panel .close{
+  background:transparent;
+  color:#70543c;
+  border:1px solid #c9b396;
+}
 
 </style>
 </head>
 
 <body>
 
-<div class="wrap">
+<main class="wrap">
 
-<img class="bg" src="flum.jpg">
+<img class="background"
+src="background.PNG"
+alt="FLÜM SHISHA CAFE & BAR">
 
-<div class="ui">
+<div class="table" id="tableName">
+FLÜM
+</div>
 
-<div class="sub">ご注文はこちらから</div>
-
-<a class="order" id="orderBtn">ORDER</a>
-
-<a class="line" href="https://lin.ee/s4wHdT9" target="_blank">
-LINE 友だち追加
+<a class="hit menu"
+href="https://lin.ee/8yZwqtE"
+aria-label="メニューを見る">
 </a>
 
-<p class="coupon-text">
-LINEにて限定割引クーポン配信中🌸<br>
-是非ご登録下さい😊<br><br>
-予約・デリバリーシーシャなど随時LINE、Instagramにて受付中🌼
+<button class="hit wifi"
+onclick="openModal('wifiModal')"
+aria-label="Wi-Fi接続">
+</button>
+
+<a class="hit coupon"
+href="https://lin.ee/8yZwqtE"
+aria-label="限定クーポン">
+</a>
+
+<button class="hit english"
+onclick="openModal('englishModal')"
+aria-label="English Menu">
+</button>
+
+<a class="hit information"
+id="infoBtn"
+href="information.html"
+aria-label="ご利用案内">
+</a>
+
+</main>
+
+<div class="modal" id="wifiModal">
+<div class="panel">
+
+<h2>FREE Wi-Fi</h2>
+
+<p>
+Wi-Fiをご利用のお客様は<br>
+スタッフまでお申し付けください。
 </p>
 
-<div class="bottom">
-  <a class="btn" href="https://www.instagram.com/flum0701/">INSTAGRAM</a>
-  <a class="btn" href="https://search.google.com/local/writereview?placeid=ChIJMYIVIGnnAGARTbq80Jket98" target="_blank">
-    REVIEWS
-  </a>
+<button class="close"
+onclick="closeModal('wifiModal')">
+CLOSE
+</button>
+
 </div>
+</div>
+
+<div class="modal" id="englishModal">
+<div class="panel">
+
+<h2>ENGLISH MENU</h2>
+
+<p>
+Please ask our staff<br>
+for the English menu.
+</p>
+
+<button class="close"
+onclick="closeModal('englishModal')">
+CLOSE
+</button>
 
 </div>
 </div>
 
 <script>
 
-/* =========================
-   卓判別（LIFF対策版）
-========================= */
+const params =
+new URLSearchParams(location.search);
 
-/* 通常URL */
-const urlParams = new URLSearchParams(window.location.search);
+const hashParams =
+new URLSearchParams(
+location.hash.replace('#','')
+);
 
-/* LIFF hash対策 */
-const hashParams = new URLSearchParams(window.location.hash.replace('#',''));
+const table =
+params.get('t') || hashParams.get('t');
 
-/* 両方から取得 */
-let table =
-  urlParams.get("t") ||
-  hashParams.get("t");
+const validTables =
+['1','2','3','4','5'];
 
-/* 安全チェック */
-const validTables = ["1","2","3","4","5"];
+if(validTables.includes(table)){
 
-if (!table || !validTables.includes(table)) {
+  document.getElementById('tableName')
+  .textContent =
+  table === '5'
+  ? 'PRIVATE'
+  : 'TABLE ' + table.padStart(2,'0');
 
-  console.warn("table error:", table);
+  document.getElementById('infoBtn')
+  .href =
+  'information.html?t=' +
+  encodeURIComponent(table);
 
-  alert(
-    "テーブルが認識できません\n\n" +
-    "QRかLIFFのURLを確認してください"
-  );
-
-  table = null;
 }
 
-/* =========================
-   AirレジURL
-========================= */
-const urls = {
-  "1": "https://spo.order.airregi.jp/auth/seat?t=17d80d46-9a40-400a-ae90-4738dee7e95f&qrSize=3",
-  "2": "https://spo.order.airregi.jp/auth/seat?t=fa86f12b-3295-46aa-b35e-8ed5fe036d1a&qrSize=3",
-  "3": "https://spo.order.airregi.jp/auth/seat?t=a44bbacc-d0fa-48ec-b15b-39674dcc5623&qrSize=3",
-  "4": "https://spo.order.airregi.jp/auth/seat?t=8fb9556b-04a4-4a8e-bf0a-be712764854e&qrSize=3",
-  "5": "https://spo.order.airregi.jp/auth/seat?t=2bfd7391-9e21-44f7-939c-dcd19fbdca02&qrSize=3"
-};
+function openModal(id){
+  document.getElementById(id)
+  .classList.add('active');
+}
 
-/* =========================
-   ORDER
-========================= */
-document.getElementById("orderBtn").addEventListener("click", function(e){
-  e.preventDefault();
+function closeModal(id){
+  document.getElementById(id)
+  .classList.remove('active');
+}
 
-  if (!table) {
-    alert("テーブル未設定（QRを読み直してください）");
-    return;
-  }
-
-  window.location.href = urls[table];
+document.querySelectorAll('.modal')
+.forEach(modal=>{
+  modal.addEventListener('click',e=>{
+    if(e.target===modal){
+      modal.classList.remove('active');
+    }
+  });
 });
 
 </script>
