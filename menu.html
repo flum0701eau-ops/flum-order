@@ -138,6 +138,29 @@ footer {
   ご注文はスタッフまでお申し付けください。
 </footer>
 
+
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+function resetMenu() {
+  slider.scrollLeft = 0;
+  window.scrollTo(0, 0);
+  current = 0;
+  dots.forEach((dot, i) => {
+    dot.classList.toggle('active', i === 0);
+  });
+  document.getElementById('counter').textContent = '1 / 4';
+}
+
+window.addEventListener('pageshow', () => {
+  resetMenu();
+  requestAnimationFrame(resetMenu);
+});
+
+window.addEventListener('load', resetMenu);
+
+
 <script>
 const slider = document.getElementById('slider');
 const dots = document.querySelectorAll('.dot');
