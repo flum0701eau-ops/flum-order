@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLÜM | INFORMATION</title>
+
+<style>
+*{
+box-sizing:border-box;
+}
+body{
+margin:0;
+background:#f4efe6;
+color:#594735;
+font-family:"Hiragino Mincho ProN",serif;
+}
+.wrap{
+max-width:480px;
+margin:auto;
+padding:35px 22px;
+}
+header{
+text-align:center;
+padding:20px 0 28px;
+border-bottom:1px solid #c8b69c;
+}
+.logo{
+font-size:36px;
+letter-spacing:8px;
+}
+.brand{
+font-size:10px;
+letter-spacing:3px;
+margin-top:8px;
+}
+h1{
+font-size:23px;
+letter-spacing:3px;
+text-align:center;
+margin-top:32px;
+font-weight:400;
+}
+.sub{
+text-align:center;
+font-size:14px;
+margin-bottom:28px;
+}
+.card{
+background:rgba(255,255,255,.55);
+border:1px solid #ded2c1;
+border-radius:16px;
+padding:22px;
+margin-bottom:20px;
+}
+p{
+font-size:13px;
+line-height:2;
+}
+.rule{
+padding:13px 0;
+border-bottom:1px solid #ded2c1;
+font-size:13px;
+line-height:1.9;
+}
+.rule:last-child{
+border-bottom:none;
+}
+h2{
+font-size:16px;
+font-weight:500;
+text-align:center;
+margin-bottom:20px;
+}
+.price{
+display:flex;
+justify-content:space-between;
+gap:10px;
+padding:15px 0;
+border-bottom:1px solid #ded2c1;
+font-size:13px;
+}
+.price span:last-child{
+white-space:nowrap;
+}
+.note{
+font-size:11px;
+color:#887968;
+}
+footer{
+text-align:center;
+padding:10px 0 30px;
+}
+.en{
+font-size:12px;
+letter-spacing:2px;
+margin-top:25px;
+}
+.back{
+display:block;
+padding:16px;
+margin-top:25px;
+border:1px solid #b9a589;
+border-radius:12px;
+color:#594735;
+text-decoration:none;
+font-size:12px;
+letter-spacing:2px;
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header>
+<div class="logo">FLÜM</div>
+<div class="brand">SHISHA CAFE & BAR</div>
+</header>
+
+<h1>INFORMATION</h1>
+<div class="sub">お客様へのお願いとご注意</div>
+
+<div class="card">
+
+<p>
+皆様に快適な時間をお過ごしいただくため、
+以下の事項にご協力をお願いいたします。
+</p>
+
+<div class="rule">
+混雑時はお席を2時間制とさせていただく場合がございます。
+</div>
+
+<div class="rule">
+シーシャを移動される際は、必ずスタッフにお声掛けください。
+</div>
+
+<div class="rule">
+泥酔や他のお客様への迷惑行為が見受けられる場合、入店をお断り、またはご退店をお願いする場合がございます。
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>破損・汚損について</h2>
+
+<p>
+お客様の故意または過失によるシーシャや店舗備品の破損・焼損については、修理・交換等に必要な費用をご負担いただく場合がございます。
+</p>
+
+<div class="price">
+<span>ソファの焼損</span>
+<span>¥55,000</span>
+</div>
+
+<div class="price">
+<span>床・テーブルの焼損</span>
+<span>¥33,000</span>
+</div>
+
+<div class="price">
+<span>シーシャ本体の破損</span>
+<span>¥33,000</span>
+</div>
+
+<div class="price">
+<span>その他備品の破損</span>
+<span>¥22,000</span>
+</div>
+
+<div class="price">
+<span>トップの破損</span>
+<span>¥5,500</span>
+</div>
+
+<p class="note">
+※表示価格は税込です。<br>
+※上記は費用の目安です。実際の損害状況に応じてご請求いたします。
+</p>
+
+</div>
+
+<footer>
+
+<p>
+ご理解とご協力のほど、<br>
+よろしくお願い申し上げます。
+</p>
+
+<div class="en">
+Enjoy your time at FLÜM.
+</div>
+
+<a class="back" href="index.html" id="backBtn">
+← BACK TO HOME
+</a>
+
+</footer>
+
+</div>
+
+<script>
+const t = new URLSearchParams(location.search).get("t");
+if(t && ["1","2","3","4","5"].includes(t)){
+document.getElementById("backBtn").href =
+"index.html?t=" + encodeURIComponent(t);
+}
+</script>
+
+</body>
+</html>
