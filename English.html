@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLÜM | English Menu</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #e9dfd0;
+  color: #59432f;
+  font-family: Georgia, serif;
+}
+
+header {
+  text-align: center;
+  padding: 18px 0 12px;
+}
+
+.logo {
+  font-size: 28px;
+  letter-spacing: 8px;
+}
+
+.subtitle {
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+
+.slider {
+  display: flex;
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.slider::-webkit-scrollbar {
+  display: none;
+}
+
+.page {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.page img {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  padding: 15px;
+}
+
+.arrow {
+  background: transparent;
+  color: #59432f;
+  border: 1px solid #b8a083;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.dots {
+  display: flex;
+  gap: 10px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #cbbba6;
+  cursor: pointer;
+}
+
+.dot.active {
+  background: #70573c;
+}
+
+.guide {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.back {
+  display: block;
+  width: 200px;
+  margin: 18px auto 25px;
+  padding: 12px;
+  border: 1px solid #b8a083;
+  border-radius: 30px;
+  text-align: center;
+  text-decoration: none;
+  color: #59432f;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">FLÜM</div>
+  <div class="subtitle">ENGLISH MENU</div>
+</header>
+
+<div class="slider" id="slider">
+
+  <div class="page">
+    <img src="english1.PNG" alt="Shisha and System">
+  </div>
+
+  <div class="page">
+    <img src="english2.PNG" alt="Cafe and Soft Drinks">
+  </div>
+
+  <div class="page">
+    <img src="english3.PNG" alt="Alcohol">
+  </div>
+
+  <div class="page">
+    <img src="english4.PNG" alt="Food, Dessert and Service">
+  </div>
+
+</div>
+
+<div class="controls">
+
+  <button class="arrow" onclick="move(-1)">‹</button>
+
+  <div class="dots">
+    <button class="dot active" onclick="goTo(0)"></button>
+    <button class="dot" onclick="goTo(1)"></button>
+    <button class="dot" onclick="goTo(2)"></button>
+    <button class="dot" onclick="goTo(3)"></button>
+  </div>
+
+  <button class="arrow" onclick="move(1)">›</button>
+
+</div>
+
+<div class="guide">
+  SWIPE TO EXPLORE
+  <span id="count">1 / 4</span>
+</div>
+
+<a class="back" id="back" href="index.html">
+  BACK TO HOME
+</a>
+
+<script>
+const slider = document.getElementById("slider");
+const dots = document.querySelectorAll(".dot");
+
+let current = 0;
+
+function goTo(index) {
+  index = Math.max(0, Math.min(3, index));
+
+  slider.scrollTo({
+    left: slider.clientWidth * index,
+    behavior: "smooth"
+  });
+}
+
+function move(direction) {
+  goTo(current + direction);
+}
+
+slider.addEventListener("scroll", () => {
+  current = Math.max(0, Math.min(3,
+    Math.round(slider.scrollLeft / slider.clientWidth)
+  ));
+
+  dots.forEach((dot, index) => {
+    dot.classList.toggle("active", index === current);
+  });
+
+  document.getElementById("count").textContent =
+    (current + 1) + " / 4";
+});
+
+const params = new URLSearchParams(location.search);
+const table = params.get("t");
+
+if (table) {
+  document.getElementById("back").href =
+    "index.html?t=" + encodeURIComponent(table);
+}
+</script>
+
+</body>
+</html>
