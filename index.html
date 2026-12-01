@@ -4,149 +4,260 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FLÜM | SHISHA CAFE & BAR</title>
+<meta name="theme-color" content="#e9dfd0">
+<title>FLÜM | Welcome</title>
 
 <style>
-*{
-  box-sizing:border-box;
+
+* {
+  box-sizing: border-box;
 }
 
-body{
-  margin:0;
-  background:#e4cbb2;
-  font-family:Georgia,"Hiragino Mincho ProN",serif;
-  color:#60452e;
+body {
+  margin: 0;
+  background: #e9dfd0;
+  color: #59432f;
+  font-family: Georgia, "Yu Mincho", serif;
 }
 
-.wrap{
-  position:relative;
-  width:100%;
-  max-width:480px;
-  margin:0 auto;
+.wrap {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100svh;
+  margin: auto;
+  padding: 6vh 8% 4vh;
+  background: url("background.PNG") center center / cover no-repeat;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.background{
-  display:block;
-  width:100%;
-  height:auto;
+.frame {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(185,151,99,.7);
+  pointer-events: none;
 }
 
-.hit{
-  position:absolute;
-  display:block;
-  background:transparent;
-  border:0;
-  border-radius:16px;
-  cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
+header {
+  margin-bottom: 26px;
 }
 
-.hit:active{
-  background:rgba(255,255,255,.18);
+.logo {
+  font-size: 46px;
+  letter-spacing: 9px;
+  font-weight: normal;
+  margin: 0;
 }
 
-.menu{
-  top:32.1%;
-  left:7.2%;
-  width:86.4%;
-  height:20.6%;
+.brand {
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 10px;
 }
 
-.wifi{
-  top:54.5%;
-  left:7.2%;
-  width:42.3%;
-  height:10.5%;
+.table {
+  font-size: 14px;
+  letter-spacing: 4px;
+  margin-top: 24px;
 }
 
-.coupon{
-  top:54.5%;
-  left:51.5%;
-  width:42%;
-  height:10.5%;
+a, button {
+  -webkit-tap-highlight-color: transparent;
+  color: inherit;
+  text-decoration: none;
+  font-family: inherit;
 }
 
-.english{
-  top:66.1%;
-  left:7.2%;
-  width:42.3%;
-  height:10.6%;
+.menu {
+  display: block;
+  padding: 25px 12px;
+  margin-bottom: 14px;
+  border: 1px solid #c5a575;
+  border-radius: 20px;
+  background: rgba(255,250,240,.42);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 5px 20px rgba(90,65,35,.08);
 }
 
-.information{
-  top:66.1%;
-  left:51.5%;
-  width:42%;
-  height:10.6%;
+.discover {
+  font-size: 11px;
+  letter-spacing: 4px;
 }
 
-.table{
-  position:absolute;
-  top:26.9%;
-  left:34%;
-  width:32%;
-  height:2.5%;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  background:#e8cbb5;
-  font-size:clamp(11px,3.5vw,17px);
-  letter-spacing:3px;
-  white-space:nowrap;
+.menu-title {
+  font-size: 46px;
+  letter-spacing: 7px;
+  margin: 8px 0;
 }
 
-.modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:100;
-  background:rgba(40,25,15,.55);
-  align-items:center;
-  justify-content:center;
-  padding:24px;
-  backdrop-filter:blur(8px);
+.jp {
+  font-size: 13px;
+  letter-spacing: 2px;
 }
 
-.modal.active{
-  display:flex;
+.view {
+  display: inline-block;
+  margin-top: 18px;
+  border: 1px solid #a98b60;
+  border-radius: 30px;
+  padding: 10px 24px;
+  font-size: 12px;
+  letter-spacing: 3px;
 }
 
-.panel{
-  width:100%;
-  max-width:380px;
-  padding:30px 22px;
-  border:1px solid #d4b794;
-  border-radius:24px;
-  background:#f7efe5;
-  text-align:center;
-  box-shadow:0 15px 50px #0003;
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 
-.panel h2{
-  font-weight:400;
-  letter-spacing:4px;
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 112px;
+  padding: 12px 5px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 16px;
+  background: rgba(255,250,240,.45);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  cursor: pointer;
 }
 
-.panel p{
-  font-size:14px;
-  line-height:1.8;
+.tile svg {
+  width: 27px;
+  height: 27px;
+  margin-bottom: 10px;
+  stroke: #70573c;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.panel button{
-  width:100%;
-  padding:14px;
-  margin-top:12px;
-  background:#70543c;
-  color:white;
-  border:none;
-  border-radius:12px;
-  font-size:14px;
+.label {
+  font-size: 14px;
+  letter-spacing: 1px;
 }
 
-.panel .close{
-  background:transparent;
-  color:#70543c;
-  border:1px solid #c9b396;
+.small {
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+.menu, .tile {
+  transition: transform .15s ease;
+}
+
+.menu:active, .tile:active {
+  transform: scale(.98);
+}
+
+footer {
+  margin-top: 25px;
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.footer-en {
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: 1px;
+  margin-top: 12px;
+}
+
+dialog {
+  width: 88%;
+  max-width: 360px;
+  max-height: 90svh;
+  overflow-y: auto;
+  border: 1px solid #c5a575;
+  border-radius: 22px;
+  padding: 28px 22px;
+  background: #faf5eb;
+  color: #59432f;
+  text-align: center;
+  box-shadow: 0 15px 60px rgba(0,0,0,.15);
+}
+
+dialog::backdrop {
+  background: rgba(0,0,0,.4);
+  backdrop-filter: blur(3px);
+}
+
+.wifi-icon {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: #8b7050;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.wifi-title {
+  font-size: 25px;
+  font-weight: normal;
+  letter-spacing: 4px;
+  margin: 14px 0 5px;
+}
+
+.wifi-subtitle {
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.wifi-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #927a5d;
+}
+
+.wifi-value {
+  font-size: 18px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.copy {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #b49a77;
+  border-radius: 25px;
+  background: rgba(185,151,99,.08);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.line {
+  border: 0;
+  border-top: 1px solid #d8c7ae;
+  margin: 23px 0;
+}
+
+.wifi-guide {
+  font-size: 12px;
+  line-height: 1.9;
+  margin-top: 23px;
+}
+
+.close {
+  margin-top: 12px;
+  padding: 11px 35px;
+  background: transparent;
+  border: 1px solid #a98b60;
+  border-radius: 25px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
 }
 
 </style>
@@ -156,126 +267,283 @@ body{
 
 <main class="wrap">
 
-<img class="background"
-src="background.PNG"
-alt="FLÜM SHISHA CAFE & BAR">
+<div class="frame"></div>
 
-<div class="table" id="tableName">
-FLÜM
+<header>
+
+  <h1 class="logo">FLÜM</h1>
+
+  <div class="brand">
+    SHISHA CAFE & BAR
+  </div>
+
+  <div class="table" id="tableName">
+    WELCOME
+  </div>
+
+</header>
+
+
+<!-- MAIN MENU -->
+
+<a class="menu" href="https://lin.ee/8yZwqtE">
+
+  <div class="discover">
+    DISCOVER OUR
+  </div>
+
+  <div class="menu-title">
+    MENU
+  </div>
+
+  <div class="jp">
+    メニューを見る
+  </div>
+
+  <div class="view">
+    VIEW MENU →
+  </div>
+
+</a>
+
+
+<div class="grid">
+
+
+<!-- FREE WIFI -->
+
+<button type="button" class="tile"
+onclick="document.getElementById('wifi').showModal()">
+
+  <svg viewBox="0 0 24 24">
+    <path d="M2 8a16 16 0 0 1 20 0"/>
+    <path d="M5 12a11 11 0 0 1 14 0"/>
+    <path d="M8 16a6 6 0 0 1 8 0"/>
+    <circle cx="12" cy="20" r="1"/>
+  </svg>
+
+  <div class="label">FREE Wi-Fi</div>
+  <div class="small">Wi-Fi接続</div>
+
+</button>
+
+
+<!-- COUPON -->
+
+<a class="tile" href="https://lin.ee/8yZwqtE">
+
+  <svg viewBox="0 0 24 24">
+    <rect x="3" y="8" width="18" height="4" rx="1"/>
+    <path d="M5 12v9h14v-9M12 8v13"/>
+    <path d="M12 8C3 8 6 0 10 4l2 4"/>
+    <path d="M12 8c9 0 6-8 2-4l-2 4"/>
+  </svg>
+
+  <div class="label">COUPON</div>
+  <div class="small">限定クーポン</div>
+
+</a>
+
+
+<!-- ENGLISH MENU -->
+
+<a class="tile" id="englishBtn" href="english.html">
+
+  <svg viewBox="0 0 24 24">
+    <path d="M2 5h12M8 2v3M4 5c1 6 5 9 9 11M12 5c-1 6-5 9-10 12"/>
+    <path d="M13 22l5-12 5 12M15 18h6"/>
+  </svg>
+
+  <div class="label">ENGLISH MENU</div>
+  <div class="small">英語メニュー</div>
+
+</a>
+
+
+<!-- INFORMATION -->
+
+<a class="tile" id="infoBtn" href="information.html">
+
+  <svg viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M12 11v6"/>
+    <circle cx="12" cy="7" r=".6"/>
+  </svg>
+
+  <div class="label">INFORMATION</div>
+  <div class="small">ご利用案内</div>
+
+</a>
+
 </div>
 
-<a class="hit menu"
-href="https://lin.ee/8yZwqtE"
-aria-label="メニューを見る">
-</a>
 
-<button class="hit wifi"
-onclick="openModal('wifiModal')"
-aria-label="Wi-Fi接続">
-</button>
+<footer>
 
-<a class="hit coupon"
-href="https://lin.ee/8yZwqtE"
-aria-label="限定クーポン">
-</a>
+  ご注文はスタッフまでお申し付けください。
 
-<button class="hit english"
-onclick="openModal('englishModal')"
-aria-label="English Menu">
-</button>
+  <div class="footer-en">
+    Enjoy your time at FLÜM.
+  </div>
 
-<a class="hit information"
-id="infoBtn"
-href="information.html"
-aria-label="ご利用案内">
-</a>
+</footer>
 
 </main>
 
-<div class="modal" id="wifiModal">
-<div class="panel">
 
-<h2>FREE Wi-Fi</h2>
+<!-- WIFI POPUP -->
 
-<p>
-Wi-Fiをご利用のお客様は<br>
-スタッフまでお申し付けください。
-</p>
+<dialog id="wifi">
 
-<button class="close"
-onclick="closeModal('wifiModal')">
-CLOSE
-</button>
+  <svg class="wifi-icon" viewBox="0 0 24 24">
+    <path d="M2 8a16 16 0 0 1 20 0"/>
+    <path d="M5 12a11 11 0 0 1 14 0"/>
+    <path d="M8 16a6 6 0 0 1 8 0"/>
+    <circle cx="12" cy="20" r="1"/>
+  </svg>
 
-</div>
-</div>
+  <h2 class="wifi-title">
+    FREE Wi-Fi
+  </h2>
 
-<div class="modal" id="englishModal">
-<div class="panel">
+  <div class="wifi-subtitle">
+    FLÜM SHISHA CAFE & BAR
+  </div>
 
-<h2>ENGLISH MENU</h2>
+  <hr class="line">
 
-<p>
-Please ask our staff<br>
-for the English menu.
-</p>
+  <div class="wifi-label">
+    NETWORK NAME
+  </div>
 
-<button class="close"
-onclick="closeModal('englishModal')">
-CLOSE
-</button>
+  <div class="wifi-value" id="wifiName">
+    xg100n-999c15-1
+  </div>
 
-</div>
-</div>
+  <button type="button" class="copy"
+  onclick="copyWifi('wifiName',this)">
+    Wi-Fi名をコピー / Copy SSID
+  </button>
+
+  <hr class="line">
+
+  <div class="wifi-label">
+    PASSWORD
+  </div>
+
+  <div class="wifi-value" id="wifiPassword">
+    0b974dd352051
+  </div>
+
+  <button type="button" class="copy"
+  onclick="copyWifi('wifiPassword',this)">
+    パスワードをコピー / Copy Password
+  </button>
+
+  <div class="wifi-guide">
+
+    スマートフォンのWi-Fi設定から<br>
+    上記のネットワークを選択してください。
+
+    <br><br>
+
+    Open your Wi-Fi settings,<br>
+    select the network and enter the password.
+
+  </div>
+
+  <button type="button" class="close"
+  onclick="document.getElementById('wifi').close()">
+    CLOSE
+  </button>
+
+</dialog>
+
 
 <script>
 
-const params =
-new URLSearchParams(location.search);
+// TABLE NUMBER
 
-const hashParams =
-new URLSearchParams(
-location.hash.replace('#','')
+const params = new URLSearchParams(location.search);
+
+const hashParams = new URLSearchParams(
+  location.hash.replace('#','')
 );
 
-const table =
-params.get('t') || hashParams.get('t');
+const table = params.get("t") || hashParams.get("t");
 
-const validTables =
-['1','2','3','4','5'];
+if (["1","2","3","4","5"].includes(table)) {
 
-if(validTables.includes(table)){
+  document.getElementById("tableName").textContent =
+    table === "5"
+    ? "PRIVATE ROOM"
+    : "TABLE " + table.padStart(2,"0");
 
-  document.getElementById('tableName')
-  .textContent =
-  table === '5'
-  ? 'PRIVATE'
-  : 'TABLE ' + table.padStart(2,'0');
+  document.getElementById("englishBtn").href =
+    "english.html?t=" + encodeURIComponent(table);
 
-  document.getElementById('infoBtn')
-  .href =
-  'information.html?t=' +
-  encodeURIComponent(table);
+  document.getElementById("infoBtn").href =
+    "information.html?t=" + encodeURIComponent(table);
 
 }
 
-function openModal(id){
-  document.getElementById(id)
-  .classList.add('active');
+
+// WIFI COPY
+
+async function copyWifi(id, button) {
+
+  const value =
+    document.getElementById(id).textContent.trim();
+
+  const original = button.textContent.trim();
+
+  try {
+
+    await navigator.clipboard.writeText(value);
+
+    button.textContent = "コピーしました ✓ / Copied";
+
+    button.disabled = true;
+
+    setTimeout(() => {
+
+      button.textContent = original;
+      button.disabled = false;
+
+    }, 2000);
+
+  } catch (error) {
+
+    alert(
+      "コピーできない場合は手動で入力してください。\n" +
+      "Please enter manually:\n" + value
+    );
+
+  }
+
 }
 
-function closeModal(id){
-  document.getElementById(id)
-  .classList.remove('active');
-}
 
-document.querySelectorAll('.modal')
-.forEach(modal=>{
-  modal.addEventListener('click',e=>{
-    if(e.target===modal){
-      modal.classList.remove('active');
-    }
-  });
+// CLOSE WIFI BY TAPPING OUTSIDE
+
+const wifiDialog = document.getElementById("wifi");
+
+wifiDialog.addEventListener("click", function(event) {
+
+  const rect = wifiDialog.getBoundingClientRect();
+
+  if (
+    event.target === wifiDialog &&
+    (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    )
+  ) {
+    wifiDialog.close();
+  }
+
 });
 
 </script>
