@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4eee5">
+<title>FLÜM | MENU</title>
+<link rel="preload" as="image" href="メニュー1.PNG">
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4eee5;
+  color: #665544;
+  font-family: sans-serif;
+}
+header {
+  text-align: center;
+  padding: 18px 0 12px;
+  letter-spacing: 5px;
+  font-family: Georgia, serif;
+  font-size: 24px;
+}
+.subtitle {
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 5px;
+}
+.slider {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  width: 100%;
+}
+.slider::-webkit-scrollbar {
+  display: none;
+}
+.slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  padding: 0 8px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.slide img {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  border-radius: 5px;
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  padding: 15px;
+}
+button {
+  border: 0;
+  background: transparent;
+  color: #665544;
+  font-size: 25px;
+  cursor: pointer;
+  padding: 8px 16px;
+}
+.dots {
+  display: flex;
+  gap: 9px;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border-radius: 50%;
+  background: #d0c3b4;
+}
+.dot.active {
+  background: #79634e;
+}
+.guide {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding-bottom: 12px;
+}
+footer {
+  text-align: center;
+  font-size: 11px;
+  padding: 12px 10px 25px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  FLÜM
+  <div class="subtitle">SHISHA CAFE &amp; BAR</div>
+</header>
+
+<div class="slider" id="slider">
+  <div class="slide">
+    <img src="メニュー1.PNG" alt="Menu 1" fetchpriority="high">
+  </div>
+  <div class="slide">
+    <img src="メニュー2.PNG" alt="Menu 2">
+  </div>
+  <div class="slide">
+    <img src="メニュー3.PNG" alt="Menu 3">
+  </div>
+  <div class="slide">
+    <img src="メニュー4.PNG" alt="Menu 4">
+  </div>
+</div>
+
+<div class="controls">
+  <button onclick="move(-1)" aria-label="前のページ">‹</button>
+  <div class="dots">
+    <button class="dot active" onclick="go(0)" aria-label="1ページ目"></button>
+    <button class="dot" onclick="go(1)" aria-label="2ページ目"></button>
+    <button class="dot" onclick="go(2)" aria-label="3ページ目"></button>
+    <button class="dot" onclick="go(3)" aria-label="4ページ目"></button>
+  </div>
+  <button onclick="move(1)" aria-label="次のページ">›</button>
+</div>
+
+<div class="guide">
+  <span id="counter">1 / 4</span>
+  <br><br>
+  ← 左右にスワイプ →
+</div>
+
+<footer>
+  ご注文はスタッフまでお申し付けください。
+</footer>
+
+<script>
+const slider = document.getElementById('slider');
+const dots = document.querySelectorAll('.dot');
+let current = 0;
+
+function go(n) {
+  n = Math.max(0, Math.min(3, n));
+  slider.scrollTo({
+    left: n * slider.clientWidth,
+    behavior: 'smooth'
+  });
+}
+
+function move(n) {
+  go(current + n);
+}
+
+slider.addEventListener('scroll', () => {
+  current = Math.round(slider.scrollLeft / slider.clientWidth);
+  current = Math.max(0, Math.min(3, current));
+  dots.forEach((dot, i) => {
+    dot.classList.toggle('active', i === current);
+  });
+  document.getElementById('counter').textContent =
+    (current + 1) + ' / 4';
+}, { passive: true });
+</script>
+
+</body>
+</html>
