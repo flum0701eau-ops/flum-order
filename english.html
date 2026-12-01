@@ -1,20 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9dfd0">
 <title>FLÜM | English Menu</title>
 
 <style>
+
 * {
   box-sizing: border-box;
 }
 
-body {
+html, body {
   margin: 0;
+  padding: 0;
   background: #e9dfd0;
   color: #59432f;
   font-family: Georgia, serif;
+}
+
+body {
+  -webkit-text-size-adjust: 100%;
 }
 
 header {
@@ -48,10 +56,12 @@ header {
 
 .page {
   flex: 0 0 100%;
+  min-width: 0;
   scroll-snap-align: start;
+  scroll-snap-stop: always;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .page img {
@@ -59,6 +69,10 @@ header {
   width: 100%;
   max-width: 600px;
   height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .controls {
@@ -78,10 +92,12 @@ header {
   height: 36px;
   font-size: 20px;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .dots {
   display: flex;
+  align-items: center;
   gap: 10px;
 }
 
@@ -103,12 +119,13 @@ header {
   text-align: center;
   font-size: 10px;
   letter-spacing: 2px;
+  padding: 5px;
 }
 
 .back {
   display: block;
   width: 200px;
-  margin: 18px auto 25px;
+  margin: 18px auto 30px;
   padding: 12px;
   border: 1px solid #b8a083;
   border-radius: 30px;
@@ -118,125 +135,261 @@ header {
   font-size: 12px;
   letter-spacing: 2px;
 }
+
 </style>
+
+<script>
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+</script>
+
 </head>
 
 <body>
 
 <header>
+
   <div class="logo">FLÜM</div>
-  <div class="subtitle">ENGLISH MENU</div>
+
+  <div class="subtitle">
+    ENGLISH MENU
+  </div>
+
 </header>
+
 
 <div class="slider" id="slider">
 
   <div class="page">
-    <img src="english1.PNG" alt="Shisha and System">
+    <img
+      src="english1.PNG"
+      alt="Shisha and System"
+      draggable="false"
+    >
   </div>
 
   <div class="page">
-    <img src="english2.PNG" alt="Cafe and Soft Drinks">
+    <img
+      src="english2.PNG"
+      alt="Cafe and Soft Drinks"
+      draggable="false"
+    >
   </div>
 
   <div class="page">
-    <img src="english3.PNG" alt="Alcohol">
+    <img
+      src="english3.PNG"
+      alt="Alcohol"
+      draggable="false"
+    >
   </div>
 
   <div class="page">
-    <img src="english4.PNG" alt="Food, Dessert and Service">
+    <img
+      src="english4.PNG"
+      alt="Shots, Food, Dessert and Service"
+      draggable="false"
+    >
   </div>
 
 </div>
+
 
 <div class="controls">
 
-  <button class="arrow" onclick="move(-1)">‹</button>
+  <button
+    type="button"
+    class="arrow"
+    aria-label="Previous page"
+    onclick="move(-1)"
+  >‹</button>
 
   <div class="dots">
-    <button class="dot active" onclick="goTo(0)"></button>
-    <button class="dot" onclick="goTo(1)"></button>
-    <button class="dot" onclick="goTo(2)"></button>
-    <button class="dot" onclick="goTo(3)"></button>
+
+    <button
+      type="button"
+      class="dot active"
+      aria-label="Page 1"
+      onclick="goTo(0)"
+    ></button>
+
+    <button
+      type="button"
+      class="dot"
+      aria-label="Page 2"
+      onclick="goTo(1)"
+    ></button>
+
+    <button
+      type="button"
+      class="dot"
+      aria-label="Page 3"
+      onclick="goTo(2)"
+    ></button>
+
+    <button
+      type="button"
+      class="dot"
+      aria-label="Page 4"
+      onclick="goTo(3)"
+    ></button>
+
   </div>
 
-  <button class="arrow" onclick="move(1)">›</button>
+  <button
+    type="button"
+    class="arrow"
+    aria-label="Next page"
+    onclick="move(1)"
+  >›</button>
 
 </div>
+
 
 <div class="guide">
+
   SWIPE TO EXPLORE
+
   <span id="count">1 / 4</span>
+
 </div>
 
+
 <a class="back" id="back" href="index.html">
+
   BACK TO HOME
+
 </a>
 
-// Always start from the first page
 
-if ("scrollRestoration" in history) {
-  history.scrollRestoration = "manual";
-}
-
-function resetMenu() {
-  slider.scrollLeft = 0;
-  window.scrollTo(0, 0);
-
-  current = 0;
-
-  dots.forEach((dot, index) => {
-    dot.classList.toggle("active", index === 0);
-  });
-
-  document.getElementById("count").textContent = "1 / 4";
-}
-
-window.addEventListener("pageshow", () => {
-  resetMenu();
-  requestAnimationFrame(resetMenu);
-  setTimeout(resetMenu, 150);
-  setTimeout(resetMenu, 400);
-});
-  
 <script>
-const slider = document.getElementById("slider");
-const dots = document.querySelectorAll(".dot");
+
+const slider =
+  document.getElementById("slider");
+
+const dots =
+  document.querySelectorAll(".dot");
+
+const count =
+  document.getElementById("count");
 
 let current = 0;
 
+
+/* UPDATE PAGE INDICATOR */
+
+function updatePage(index) {
+
+  current = Math.max(0, Math.min(3, index));
+
+  dots.forEach((dot, i) => {
+
+    dot.classList.toggle(
+      "active",
+      i === current
+    );
+
+  });
+
+  count.textContent =
+    (current + 1) + " / 4";
+
+}
+
+
+/* PAGE NAVIGATION */
+
 function goTo(index) {
+
   index = Math.max(0, Math.min(3, index));
 
   slider.scrollTo({
+
     left: slider.clientWidth * index,
+
     behavior: "smooth"
+
   });
+
 }
+
 
 function move(direction) {
+
   goTo(current + direction);
+
 }
+
 
 slider.addEventListener("scroll", () => {
-  current = Math.max(0, Math.min(3,
-    Math.round(slider.scrollLeft / slider.clientWidth)
-  ));
 
-  dots.forEach((dot, index) => {
-    dot.classList.toggle("active", index === current);
-  });
+  if (!slider.clientWidth) return;
 
-  document.getElementById("count").textContent =
-    (current + 1) + " / 4";
-});
+  const index = Math.round(
+    slider.scrollLeft / slider.clientWidth
+  );
 
-const params = new URLSearchParams(location.search);
+  updatePage(index);
+
+}, { passive: true });
+
+
+/* KEEP TABLE NUMBER */
+
+const params =
+  new URLSearchParams(location.search);
+
 const table = params.get("t");
 
-if (table) {
+if (["1","2","3","4","5"].includes(table)) {
+
   document.getElementById("back").href =
     "index.html?t=" + encodeURIComponent(table);
+
 }
+
+
+/* ALWAYS START FROM PAGE ONE */
+
+function resetMenu() {
+
+  slider.scrollTo({
+    left: 0,
+    top: 0,
+    behavior: "instant"
+  });
+
+  window.scrollTo({
+    left: 0,
+    top: 0,
+    behavior: "instant"
+  });
+
+  updatePage(0);
+
+}
+
+
+window.addEventListener("pageshow", () => {
+
+  resetMenu();
+
+  requestAnimationFrame(resetMenu);
+
+});
+
+
+/* KEEP PAGE POSITION ON RESIZE */
+
+window.addEventListener("resize", () => {
+
+  slider.scrollLeft =
+    slider.clientWidth * current;
+
+});
+
+
 </script>
 
 </body>
