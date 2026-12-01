@@ -13,8 +13,10 @@
   box-sizing: border-box;
 }
 
-body {
+html, body {
   margin: 0;
+  padding: 0;
+  width: 100%;
   background: #e9dfd0;
   color: #59432f;
   font-family: Georgia, "Yu Mincho", serif;
@@ -24,162 +26,102 @@ body {
   position: relative;
   width: 100%;
   max-width: 480px;
-  min-height: 100svh;
-  margin: auto;
-  padding: 6vh 8% 4vh;
-  background: url("background.PNG") center center / cover no-repeat;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  margin: 0 auto;
 }
 
-.frame {
+.background {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hotspot {
   position: absolute;
-  inset: 12px;
-  border: 1px solid rgba(185,151,99,.7);
-  pointer-events: none;
+  display: block;
+  background: transparent;
+  border: none;
+  border-radius: 18px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-header {
-  margin-bottom: 26px;
+.hotspot:active {
+  background: rgba(255,255,255,.18);
 }
 
-.logo {
-  font-size: 46px;
-  letter-spacing: 9px;
-  font-weight: normal;
-  margin: 0;
-}
-
-.brand {
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin-top: 10px;
-}
+/* TABLE NUMBER */
 
 .table {
-  font-size: 14px;
+  position: absolute;
+  top: 19%;
+  left: 25%;
+  width: 50%;
+  height: 5%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e8d7c3;
+  color: #59432f;
+  font-size: clamp(12px, 3.5vw, 18px);
   letter-spacing: 4px;
-  margin-top: 24px;
+  text-align: center;
 }
 
-a, button {
-  -webkit-tap-highlight-color: transparent;
-  color: inherit;
-  text-decoration: none;
-  font-family: inherit;
-}
+/* MAIN MENU */
 
 .menu {
-  display: block;
-  padding: 25px 12px;
-  margin-bottom: 14px;
-  border: 1px solid #c5a575;
-  border-radius: 20px;
-  background: rgba(255,250,240,.42);
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
-  box-shadow: 0 5px 20px rgba(90,65,35,.08);
+  top: 29%;
+  left: 7%;
+  width: 86%;
+  height: 27%;
 }
 
-.discover {
-  font-size: 11px;
-  letter-spacing: 4px;
+/* WIFI */
+
+.wifi {
+  top: 58%;
+  left: 7%;
+  width: 42%;
+  height: 13%;
 }
 
-.menu-title {
-  font-size: 46px;
-  letter-spacing: 7px;
-  margin: 8px 0;
+/* COUPON */
+
+.coupon {
+  top: 58%;
+  left: 51%;
+  width: 42%;
+  height: 13%;
 }
 
-.jp {
-  font-size: 13px;
-  letter-spacing: 2px;
+/* ENGLISH MENU */
+
+.english {
+  top: 72%;
+  left: 7%;
+  width: 42%;
+  height: 13%;
 }
 
-.view {
-  display: inline-block;
-  margin-top: 18px;
-  border: 1px solid #a98b60;
-  border-radius: 30px;
-  padding: 10px 24px;
-  font-size: 12px;
-  letter-spacing: 3px;
+/* INFORMATION */
+
+.info {
+  top: 72%;
+  left: 51%;
+  width: 42%;
+  height: 13%;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.tile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 112px;
-  padding: 12px 5px;
-  border: 1px solid rgba(255,255,255,.9);
-  border-radius: 16px;
-  background: rgba(255,250,240,.45);
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
-  cursor: pointer;
-}
-
-.tile svg {
-  width: 27px;
-  height: 27px;
-  margin-bottom: 10px;
-  stroke: #70573c;
-  fill: none;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.label {
-  font-size: 14px;
-  letter-spacing: 1px;
-}
-
-.small {
-  font-size: 11px;
-  margin-top: 7px;
-}
-
-.menu, .tile {
-  transition: transform .15s ease;
-}
-
-.menu:active, .tile:active {
-  transform: scale(.98);
-}
-
-footer {
-  margin-top: 25px;
-  font-size: 11px;
-  line-height: 1.9;
-}
-
-.footer-en {
-  font-size: 13px;
-  font-style: italic;
-  letter-spacing: 1px;
-  margin-top: 12px;
-}
+/* WIFI POPUP */
 
 dialog {
   width: 88%;
   max-width: 360px;
   max-height: 90svh;
   overflow-y: auto;
+  padding: 28px 22px;
   border: 1px solid #c5a575;
   border-radius: 22px;
-  padding: 28px 22px;
   background: #faf5eb;
   color: #59432f;
   text-align: center;
@@ -187,13 +129,14 @@ dialog {
 }
 
 dialog::backdrop {
-  background: rgba(0,0,0,.4);
-  backdrop-filter: blur(3px);
+  background: rgba(0,0,0,.45);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
 }
 
 .wifi-icon {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   fill: none;
   stroke: #8b7050;
   stroke-width: 1.5;
@@ -204,35 +147,36 @@ dialog::backdrop {
   font-size: 25px;
   font-weight: normal;
   letter-spacing: 4px;
-  margin: 14px 0 5px;
+  margin: 14px 0 8px;
 }
 
-.wifi-subtitle {
+.subtitle {
   font-size: 10px;
   letter-spacing: 2px;
   margin-bottom: 25px;
 }
 
-.wifi-label {
+.label {
   font-size: 11px;
   letter-spacing: 3px;
   color: #927a5d;
 }
 
-.wifi-value {
+.value {
   font-size: 18px;
   margin: 12px 0;
   overflow-wrap: anywhere;
-  user-select: all;
   -webkit-user-select: all;
+  user-select: all;
 }
 
 .copy {
   width: 100%;
-  padding: 12px;
+  padding: 13px;
   border: 1px solid #b49a77;
   border-radius: 25px;
   background: rgba(185,151,99,.08);
+  color: #59432f;
   font-size: 12px;
   cursor: pointer;
 }
@@ -243,7 +187,7 @@ dialog::backdrop {
   margin: 23px 0;
 }
 
-.wifi-guide {
+.guide {
   font-size: 12px;
   line-height: 1.9;
   margin-top: 23px;
@@ -255,6 +199,7 @@ dialog::backdrop {
   background: transparent;
   border: 1px solid #a98b60;
   border-radius: 25px;
+  color: #59432f;
   font-size: 12px;
   letter-spacing: 2px;
   cursor: pointer;
@@ -267,133 +212,69 @@ dialog::backdrop {
 
 <main class="wrap">
 
-<div class="frame"></div>
+  <!-- BACKGROUND IMAGE -->
 
-<header>
+  <img
+    class="background"
+    src="background.PNG"
+    alt="FLÜM SHISHA CAFE & BAR"
+  >
 
-  <h1 class="logo">FLÜM</h1>
-
-  <div class="brand">
-    SHISHA CAFE & BAR
-  </div>
+  <!-- TABLE NUMBER -->
 
   <div class="table" id="tableName">
     WELCOME
   </div>
 
-</header>
+  <!-- MENU -->
 
+  <a
+    class="hotspot menu"
+    href="https://lin.ee/8yZwqtE"
+    aria-label="MENU"
+  ></a>
 
-<!-- MAIN MENU -->
+  <!-- FREE WIFI -->
 
-<a class="menu" href="https://lin.ee/8yZwqtE">
+  <button
+    type="button"
+    class="hotspot wifi"
+    aria-label="FREE Wi-Fi"
+    onclick="document.getElementById('wifiDialog').showModal()"
+  ></button>
 
-  <div class="discover">
-    DISCOVER OUR
-  </div>
+  <!-- COUPON -->
 
-  <div class="menu-title">
-    MENU
-  </div>
+  <a
+    class="hotspot coupon"
+    href="https://lin.ee/8yZwqtE"
+    aria-label="COUPON"
+  ></a>
 
-  <div class="jp">
-    メニューを見る
-  </div>
+  <!-- ENGLISH MENU -->
 
-  <div class="view">
-    VIEW MENU →
-  </div>
+  <a
+    class="hotspot english"
+    id="englishBtn"
+    href="english.html"
+    aria-label="ENGLISH MENU"
+  ></a>
 
-</a>
+  <!-- INFORMATION -->
 
-
-<div class="grid">
-
-
-<!-- FREE WIFI -->
-
-<button type="button" class="tile"
-onclick="document.getElementById('wifi').showModal()">
-
-  <svg viewBox="0 0 24 24">
-    <path d="M2 8a16 16 0 0 1 20 0"/>
-    <path d="M5 12a11 11 0 0 1 14 0"/>
-    <path d="M8 16a6 6 0 0 1 8 0"/>
-    <circle cx="12" cy="20" r="1"/>
-  </svg>
-
-  <div class="label">FREE Wi-Fi</div>
-  <div class="small">Wi-Fi接続</div>
-
-</button>
-
-
-<!-- COUPON -->
-
-<a class="tile" href="https://lin.ee/8yZwqtE">
-
-  <svg viewBox="0 0 24 24">
-    <rect x="3" y="8" width="18" height="4" rx="1"/>
-    <path d="M5 12v9h14v-9M12 8v13"/>
-    <path d="M12 8C3 8 6 0 10 4l2 4"/>
-    <path d="M12 8c9 0 6-8 2-4l-2 4"/>
-  </svg>
-
-  <div class="label">COUPON</div>
-  <div class="small">限定クーポン</div>
-
-</a>
-
-
-<!-- ENGLISH MENU -->
-
-<a class="tile" id="englishBtn" href="english.html">
-
-  <svg viewBox="0 0 24 24">
-    <path d="M2 5h12M8 2v3M4 5c1 6 5 9 9 11M12 5c-1 6-5 9-10 12"/>
-    <path d="M13 22l5-12 5 12M15 18h6"/>
-  </svg>
-
-  <div class="label">ENGLISH MENU</div>
-  <div class="small">英語メニュー</div>
-
-</a>
-
-
-<!-- INFORMATION -->
-
-<a class="tile" id="infoBtn" href="information.html">
-
-  <svg viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="10"/>
-    <path d="M12 11v6"/>
-    <circle cx="12" cy="7" r=".6"/>
-  </svg>
-
-  <div class="label">INFORMATION</div>
-  <div class="small">ご利用案内</div>
-
-</a>
-
-</div>
-
-
-<footer>
-
-  ご注文はスタッフまでお申し付けください。
-
-  <div class="footer-en">
-    Enjoy your time at FLÜM.
-  </div>
-
-</footer>
+  <a
+    class="hotspot info"
+    id="infoBtn"
+    href="information.html"
+    aria-label="INFORMATION"
+  ></a>
 
 </main>
 
 
 <!-- WIFI POPUP -->
 
-<dialog id="wifi">
+<dialog id="wifiDialog">
 
   <svg class="wifi-icon" viewBox="0 0 24 24">
     <path d="M2 8a16 16 0 0 1 20 0"/>
@@ -406,41 +287,47 @@ onclick="document.getElementById('wifi').showModal()">
     FREE Wi-Fi
   </h2>
 
-  <div class="wifi-subtitle">
+  <div class="subtitle">
     FLÜM SHISHA CAFE & BAR
   </div>
 
   <hr class="line">
 
-  <div class="wifi-label">
+  <div class="label">
     NETWORK NAME
   </div>
 
-  <div class="wifi-value" id="wifiName">
+  <div class="value" id="wifiName">
     xg100n-999c15-1
   </div>
 
-  <button type="button" class="copy"
-  onclick="copyWifi('wifiName',this)">
+  <button
+    type="button"
+    class="copy"
+    onclick="copyWifi('wifiName',this)"
+  >
     Wi-Fi名をコピー / Copy SSID
   </button>
 
   <hr class="line">
 
-  <div class="wifi-label">
+  <div class="label">
     PASSWORD
   </div>
 
-  <div class="wifi-value" id="wifiPassword">
+  <div class="value" id="wifiPassword">
     0b974dd352051
   </div>
 
-  <button type="button" class="copy"
-  onclick="copyWifi('wifiPassword',this)">
+  <button
+    type="button"
+    class="copy"
+    onclick="copyWifi('wifiPassword',this)"
+  >
     パスワードをコピー / Copy Password
   </button>
 
-  <div class="wifi-guide">
+  <div class="guide">
 
     スマートフォンのWi-Fi設定から<br>
     上記のネットワークを選択してください。
@@ -452,8 +339,11 @@ onclick="document.getElementById('wifi').showModal()">
 
   </div>
 
-  <button type="button" class="close"
-  onclick="document.getElementById('wifi').close()">
+  <button
+    type="button"
+    class="close"
+    onclick="document.getElementById('wifiDialog').close()"
+  >
     CLOSE
   </button>
 
@@ -501,7 +391,8 @@ async function copyWifi(id, button) {
 
     await navigator.clipboard.writeText(value);
 
-    button.textContent = "コピーしました ✓ / Copied";
+    button.textContent =
+      "コピーしました ✓ / Copied";
 
     button.disabled = true;
 
@@ -515,7 +406,7 @@ async function copyWifi(id, button) {
   } catch (error) {
 
     alert(
-      "コピーできない場合は手動で入力してください。\n" +
+      "手動で入力してください。\n" +
       "Please enter manually:\n" + value
     );
 
@@ -524,9 +415,10 @@ async function copyWifi(id, button) {
 }
 
 
-// CLOSE WIFI BY TAPPING OUTSIDE
+// CLOSE WIFI POPUP
 
-const wifiDialog = document.getElementById("wifi");
+const wifiDialog =
+  document.getElementById("wifiDialog");
 
 wifiDialog.addEventListener("click", function(event) {
 
